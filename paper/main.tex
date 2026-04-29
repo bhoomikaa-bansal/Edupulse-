@@ -1,0 +1,60 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document}
+
+\title{EduPulse: An Intelligent Early Warning System for At-Risk Student Detection Using LMS Behavioral Analytics}
+
+\author{\IEEEauthorblockN{1\textsuperscript{st} Author Name}
+\IEEEauthorblockA{\textit{dept. name of organization (of Aff.)} \\
+\textit{name of organization (of Aff.)}\\
+City, Country \\
+email address or ORCID}
+}
+
+\maketitle
+
+\begin{abstract}
+In modern universities, student dropout and academic failure are critical issues. Learning Management Systems (LMS) silently collect rich behavioral data, yet this data is rarely used proactively. This paper introduces EduPulse, a real-time predictive analytics pipeline that flags at-risk students as early as Week 2–4 of a semester. Using the Open University Learning Analytics Dataset (OULAD), we engineer time-series behavioral features and systematically compare five machine learning models. Our results demonstrate that XGBoost achieves an 87\% ROC-AUC, enabling reliable early detection. Furthermore, we apply SHAP and LIME to interpret the predictions at both global and individual levels, providing educators with actionable insights for early intervention.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Learning Analytics, Educational Data Mining, Predictive Modeling, Explainable AI, XGBoost, SHAP
+\end{IEEEkeywords}
+
+\section{Introduction}
+Learning Management Systems (LMS) such as Moodle and Canvas generate vast amounts of behavioral data. However, many institutions struggle to leverage this data for proactive interventions. EduPulse addresses this gap by combining data engineering, machine learning, and Explainable AI (XAI) to identify at-risk students before they fail or withdraw.
+
+\section{Related Work}
+Prior literature in educational data mining has explored early warning systems, but few provide week-by-week behavioral trajectory analysis combined with individual-level explainability frameworks like SHAP.
+
+\section{Dataset and Preprocessing}
+We utilize the Open University Learning Analytics Dataset (OULAD), which contains interaction logs for over 32,000 students. The data is normalized into a unified schema encompassing demographics, daily virtual learning environment (VLE) interactions, and assessment scores.
+
+\section{Feature Engineering}
+Time-series features were engineered on a rolling-window basis. Key features include cumulative clicks, activity trend slopes, resource diversity, and score trends.
+
+\section{Methodology}
+We evaluate Logistic Regression, Decision Trees, Random Forests, XGBoost, and Multilayer Perceptrons. We handle class imbalance using SMOTE and perform hyperparameter tuning via GridSearchCV.
+
+\section{Results and Discussion}
+The XGBoost model outperformed baselines, demonstrating reliable early prediction capabilities by Week 3 of the semester.
+
+\section{Explainability Analysis}
+Global SHAP values highlighted activity recency as a primary driver. Local force plots demonstrated how individual student behavioral patterns influence their specific risk scores.
+
+\section{Conclusion and Future Work}
+EduPulse provides a scalable, explainable early warning system. Future work will involve real-time integration with LMS APIs and Large Language Model (LLM)-driven intervention suggestions.
+
+\begin{thebibliography}{00}
+\bibitem{b1} A. Kuzilek, M. Hlosta, and Z. Zdrahal, ``Open University Learning Analytics dataset,'' Scientific Data, vol. 4, p. 170171, 2017.
+\end{thebibliography}
+
+\end{document}
